@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HundredDeals – Shop Under ₹100 + Get Cashback</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ========== CSS VARIABLES ========== */
+:root {
+  --blue: #1565C0;
+  --blue-light: #1976D2;
+  --blue-dark: #0D47A1;
+  --accent: #FF6F00;
+  --accent-light: #FFA000;
+  --black: #0A0A0F;
+  --white: #FFFFFF;
+  --gray-100: #F4F6FB;
+  --gray-200: #E8ECF4;
+  --gray-400: #94A3B8;
+  --gray-600: #475569;
+  --text: #1E293B;
+  --cashback: #00897B;
+  --cashback-bg: #E0F2F1;
+  --discount: #D32F2F;
+  --font-display: 'Baloo 2', cursive;
+  --font-body: 'Nunito', sans-serif;
+  --shadow-sm: 0 2px 8px rgba(21,101,192,0.10);
+  --shadow-md: 0 6px 24px rgba(21,101,192,0.15);
+  --shadow-lg: 0 16px 48px rgba(21,101,192,0.18);
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+
+/* ========== RESET & BASE ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); color: var(--text); background: var(--white); overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { cursor: pointer; border: none; outline: none; font-family: var(--font-body); }
+
+/* ========== LOADING SCREEN ========== */
+#loader {
+  position: fixed; inset: 0; background: var(--blue-dark); z-index: 9999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 18px; transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+#loader.hide { opacity: 0; visibility: hidden; }
+.loader-logo {
+  font-family: var(--font-display); font-size: 2.2rem; font-weight: 800; color: var(--white);
+  letter-spacing: -0.5px;
+}
+.loader-logo span { color: var(--accent-light); }
+.loader-bar {
+  width: 180px; height: 5px; background: rgba(255,255,255,0.2); border-radius: 99px; overflow: hidden;
+}
+.loader-bar-fill {
+  height: 100%; background: linear-gradient(90deg, var(--accent-light), #FFD54F);
+  border-radius: 99px; animation: loadFill 1.6s ease-in-out forwards;
+}
+@keyframes loadFill { from { width: 0; } to { width: 100%; } }
+
+/* ========== NAVBAR ========== */
+.navbar {
+  position: sticky; top: 0; z-index: 1000;
+  background: var(--white); border-bottom: 2px solid var(--gray-200);
+  box-shadow: var(--shadow-sm);
+  padding: 0 5vw;
+  height: 64px; display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: var(--blue-dark);
+  display: flex; align-items: center; gap: 6px;
+}
+.nav-logo .logo-badge {
+  background: var(--accent); color: var(--white); font-size: 0.65rem; font-weight: 700;
+  padding: 2px 7px; border-radius: 99px; vertical-align: middle; font-family: var(--font-body);
+  letter-spacing: 0.3px;
+}
+.nav-links { display: flex; gap: 28px; align-items: center; }
+.nav-links a {
+  font-weight: 600; font-size: 0.9rem; color: var(--gray-600); transition: color 0.2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 2px;
+  background: var(--blue); border-radius: 2px; transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--blue); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cart-btn {
+  background: var(--blue); color: var(--white); padding: 8px 18px; border-radius: 99px;
+  font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 7px;
+  transition: background 0.2s, transform 0.15s;
+}
+.nav-cart-btn:hover { background: var(--blue-dark); transform: scale(1.04); }
+.cart-count {
+  background: var(--accent); color: var(--white); width: 20px; height: 20px;
+  border-radius: 50%; font-size: 0.72rem; display: flex; align-items: center; justify-content: center;
+  font-weight: 800;
+}
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; background: none; padding: 4px;
+}
+.hamburger span { width: 24px; height: 2.5px; background: var(--blue-dark); border-radius: 2px; display: block; transition: all 0.3s; }
+.mobile-menu {
+  display: none; position: fixed; inset: 0; top: 64px; background: var(--white);
+  z-index: 999; flex-direction: column; padding: 24px 5vw; gap: 20px; box-shadow: var(--shadow-lg);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-size: 1.1rem; font-weight: 700; color: var(--text); padding: 12px 0; border-bottom: 1px solid var(--gray-200); }
+
+/* ========== ANNOUNCEMENT BANNER ========== */
+.banner-top {
+  background: linear-gradient(90deg, var(--blue-dark), var(--blue-light));
+  color: var(--white); text-align: center; padding: 8px 12px;
+  font-size: 0.82rem; font-weight: 600; letter-spacing: 0.2px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.banner-top .tag { background: var(--accent); padding: 2px 8px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; }
+
+/* ========== HERO ========== */
+.hero {
+  background: linear-gradient(135deg, #EEF2FF 0%, #DBEAFE 50%, #E0F2FE 100%);
+  padding: 70px 5vw 60px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; right: -80px; top: -80px;
+  width: 420px; height: 420px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(21,101,192,0.10) 0%, transparent 70%);
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--white); border: 1.5px solid var(--blue); color: var(--blue);
+  padding: 5px 14px; border-radius: 99px; font-size: 0.78rem; font-weight: 700;
+  margin-bottom: 18px; box-shadow: var(--shadow-sm);
+}
+.hero-badge::before { content: '🎯'; font-size: 0.9rem; }
+.hero h1 {
+  font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 800;
+  line-height: 1.2; color: var(--blue-dark); margin-bottom: 18px;
+}
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p {
+  font-size: 1rem; color: var(--gray-600); line-height: 1.7; margin-bottom: 28px; max-width: 440px;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--blue); color: var(--white); padding: 13px 28px; border-radius: 99px;
+  font-weight: 700; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px;
+  box-shadow: 0 4px 18px rgba(21,101,192,0.35); transition: all 0.25s;
+}
+.btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(21,101,192,0.4); }
+.btn-secondary {
+  background: var(--white); color: var(--blue); padding: 13px 28px; border-radius: 99px;
+  font-weight: 700; font-size: 0.95rem; border: 2px solid var(--blue);
+  transition: all 0.25s; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-secondary:hover { background: var(--blue); color: var(--white); transform: translateY(-2px); }
+.hero-stats {
+  display: flex; gap: 28px; margin-top: 32px;
+}
+.hero-stat { text-align: center; }
+.hero-stat .num { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; color: var(--blue-dark); }
+.hero-stat .lbl { font-size: 0.72rem; color: var(--gray-600); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.hero-img {
+  position: relative; display: flex; align-items: center; justify-content: center;
+}
+.hero-img-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 380px; width: 100%;
+}
+.hero-img-card {
+  background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow-md);
+  overflow: hidden; transition: transform 0.3s;
+  animation: floatCard 3s ease-in-out infinite alternate;
+}
+.hero-img-card:nth-child(2) { animation-delay: 0.5s; }
+.hero-img-card:nth-child(3) { animation-delay: 1s; margin-top: 20px; }
+.hero-img-card:nth-child(4) { animation-delay: 1.5s; margin-top: 20px; }
+@keyframes floatCard { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+.hero-img-card img { width: 100%; height: 110px; object-fit: cover; }
+.hero-img-card .card-tag {
+  padding: 6px 10px; font-size: 0.72rem; font-weight: 700;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.price-tag { color: var(--blue-dark); font-size: 0.85rem; font-weight: 800; }
+.cashback-tag { background: var(--cashback-bg); color: var(--cashback); padding: 1px 6px; border-radius: 99px; font-size: 0.65rem; font-weight: 700; }
+
+/* ========== FREE DELIVERY BANNER ========== */
+.delivery-banner {
+  background: linear-gradient(90deg, var(--cashback) 0%, #00796B 100%);
+  color: var(--white); padding: 16px 5vw;
+  display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap;
+}
+.delivery-banner .item { display: flex; align-items: center; gap: 9px; font-size: 0.88rem; font-weight: 700; }
+.delivery-banner .icon { font-size: 1.3rem; }
+
+/* ========== SECTION COMMONS ========== */
+section { padding: 70px 5vw; }
+.section-header { text-align: center; margin-bottom: 44px; }
+.section-label {
+  display: inline-block; background: var(--blue); color: var(--white);
+  padding: 4px 16px; border-radius: 99px; font-size: 0.72rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+}
+.section-header h2 {
+  font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-weight: 800; color: var(--blue-dark); line-height: 1.2; margin-bottom: 10px;
+}
+.section-header p { color: var(--gray-600); font-size: 0.95rem; max-width: 480px; margin: 0 auto; }
+
+/* ========== PRODUCTS ========== */
+#products { background: var(--gray-100); }
+.product-filter {
+  display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px;
+}
+.filter-btn {
+  background: var(--white); border: 1.5px solid var(--gray-200); color: var(--gray-600);
+  padding: 7px 18px; border-radius: 99px; font-weight: 600; font-size: 0.82rem;
+  transition: all 0.2s;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--blue); color: var(--white); border-color: var(--blue);
+}
+.products-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 22px;
+}
+.product-card {
+  background: var(--white); border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow-sm); transition: transform 0.28s, box-shadow 0.28s;
+  display: flex; flex-direction: column;
+}
+.product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.product-img-wrap { position: relative; overflow: hidden; }
+.product-img-wrap img { width: 100%; height: 180px; object-fit: cover; transition: transform 0.35s; }
+.product-card:hover .product-img-wrap img { transform: scale(1.06); }
+.discount-badge {
+  position: absolute; top: 10px; left: 10px;
+  background: var(--discount); color: var(--white);
+  padding: 3px 9px; border-radius: 99px; font-size: 0.68rem; font-weight: 800;
+}
+.wishlist-btn {
+  position: absolute; top: 10px; right: 10px;
+  background: var(--white); border-radius: 50%; width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center; font-size: 0.9rem;
+  box-shadow: var(--shadow-sm); border: none; cursor: pointer; transition: transform 0.2s;
+}
+.wishlist-btn:hover { transform: scale(1.2); }
+.product-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+.product-category { font-size: 0.67rem; color: var(--gray-400); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 4px; }
+.product-name { font-weight: 700; font-size: 0.88rem; color: var(--text); margin-bottom: 10px; line-height: 1.4; }
+.product-pricing { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.product-price { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; color: var(--blue-dark); }
+.product-mrp { font-size: 0.78rem; color: var(--gray-400); text-decoration: line-through; }
+.cashback-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--cashback-bg); color: var(--cashback);
+  padding: 3px 10px; border-radius: 99px; font-size: 0.7rem; font-weight: 700; margin-bottom: 12px;
+}
+.product-actions { display: flex; gap: 8px; margin-top: auto; }
+.btn-wa {
+  flex: 1; background: #25D366; color: var(--white);
+  padding: 10px 0; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.8rem;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-wa:hover { background: #128C7E; transform: scale(1.03); }
+.btn-cart {
+  background: var(--blue); color: var(--white); padding: 10px 12px; border-radius: var(--radius-sm);
+  font-size: 1rem; transition: background 0.2s, transform 0.15s;
+}
+.btn-cart:hover { background: var(--blue-dark); transform: scale(1.05); }
+
+/* ========== ABOUT ========== */
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+.about-img-wrap {
+  position: relative; border-radius: 20px; overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.about-img-wrap img { width: 100%; height: 340px; object-fit: cover; }
+.about-badge-float {
+  position: absolute; bottom: 20px; left: 20px; right: 20px;
+  background: var(--white); border-radius: var(--radius); padding: 14px 18px;
+  display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-md);
+}
+.about-badge-float .icon { font-size: 2rem; }
+.about-badge-float .text .ttl { font-weight: 800; font-size: 0.88rem; color: var(--blue-dark); }
+.about-badge-float .text .sub { font-size: 0.72rem; color: var(--gray-600); }
+.about-text h2 { font-family: var(--font-display); font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 800; color: var(--blue-dark); margin-bottom: 16px; }
+.about-text p { color: var(--gray-600); line-height: 1.8; margin-bottom: 24px; font-size: 0.94rem; }
+.about-features { display: flex; flex-direction: column; gap: 14px; }
+.about-feature { display: flex; gap: 14px; align-items: flex-start; }
+.feature-icon { width: 40px; height: 40px; background: var(--blue); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+.feature-text .ttl { font-weight: 700; font-size: 0.9rem; color: var(--text); }
+.feature-text .sub { font-size: 0.78rem; color: var(--gray-600); margin-top: 2px; }
+
+/* ========== TESTIMONIALS ========== */
+#testimonials { background: linear-gradient(135deg, #EEF2FF, #DBEAFE); }
+.testimonials-slider { position: relative; overflow: hidden; }
+.testimonials-track {
+  display: flex; transition: transform 0.4s ease; gap: 0;
+}
+.testimonial-card {
+  min-width: 100%; padding: 0 10px;
+}
+.testimonial-inner {
+  background: var(--white); border-radius: 20px; padding: 32px; text-align: center;
+  box-shadow: var(--shadow-md); max-width: 560px; margin: 0 auto;
+}
+.t-avatar {
+  width: 64px; height: 64px; border-radius: 50%; object-fit: cover;
+  margin: 0 auto 14px; border: 3px solid var(--blue);
+}
+.t-stars { font-size: 1.1rem; color: #FFA000; margin-bottom: 12px; }
+.t-text { font-size: 0.95rem; color: var(--gray-600); line-height: 1.7; font-style: italic; margin-bottom: 16px; }
+.t-name { font-weight: 800; color: var(--blue-dark); font-size: 0.9rem; }
+.t-loc { font-size: 0.75rem; color: var(--gray-400); }
+.slider-controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 24px; }
+.slider-btn {
+  width: 40px; height: 40px; border-radius: 50%; background: var(--white); border: 2px solid var(--blue);
+  color: var(--blue); font-size: 1rem; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.2s;
+}
+.slider-btn:hover { background: var(--blue); color: var(--white); }
+.slider-dots { display: flex; gap: 6px; }
+.slider-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue-light); opacity: 0.3; transition: opacity 0.2s, width 0.2s; cursor: pointer; }
+.slider-dot.active { opacity: 1; width: 22px; border-radius: 4px; }
+
+/* ========== FAQ ========== */
+.faq-list { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.faq-item { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; }
+.faq-q {
+  padding: 18px 22px; display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer; font-weight: 700; font-size: 0.92rem; color: var(--text); user-select: none;
+  transition: background 0.2s;
+}
+.faq-q:hover { background: var(--gray-100); }
+.faq-icon { font-size: 1.1rem; color: var(--blue); transition: transform 0.3s; }
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-a {
+  max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.3s;
+  font-size: 0.88rem; color: var(--gray-600); line-height: 1.7;
+  padding: 0 22px;
+}
+.faq-item.open .faq-a { max-height: 200px; padding: 0 22px 18px; }
+
+/* ========== CONTACT ========== */
+#contact { background: var(--gray-100); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.contact-info h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: var(--blue-dark); margin-bottom: 14px; }
+.contact-info p { color: var(--gray-600); line-height: 1.7; margin-bottom: 24px; font-size: 0.9rem; }
+.contact-details { display: flex; flex-direction: column; gap: 14px; }
+.contact-detail { display: flex; align-items: center; gap: 12px; font-size: 0.88rem; font-weight: 600; color: var(--text); }
+.contact-detail .icon-box { width: 38px; height: 38px; background: var(--blue); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+.contact-form { background: var(--white); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-sm); }
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.form-group input, .form-group textarea {
+  width: 100%; padding: 11px 15px; border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm);
+  font-family: var(--font-body); font-size: 0.88rem; color: var(--text);
+  background: var(--white); transition: border-color 0.2s;
+  outline: none;
+}
+.form-group input:focus, .form-group textarea:focus { border-color: var(--blue); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.btn-submit {
+  width: 100%; background: var(--blue); color: var(--white); padding: 13px;
+  border-radius: var(--radius-sm); font-weight: 700; font-size: 0.95rem;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-submit:hover { background: var(--blue-dark); transform: translateY(-2px); }
+
+/* ========== FOOTER ========== */
+footer {
+  background: var(--black); color: var(--white); padding: 50px 5vw 24px;
+}
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 36px; }
+.footer-brand .logo { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; margin-bottom: 12px; color: var(--white); }
+.footer-brand .logo span { color: var(--accent-light); }
+.footer-brand p { font-size: 0.82rem; color: rgba(255,255,255,0.55); line-height: 1.7; max-width: 240px; }
+.footer-col h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.5); font-weight: 700; margin-bottom: 14px; }
+.footer-col ul li { margin-bottom: 9px; }
+.footer-col ul li a { font-size: 0.83rem; color: rgba(255,255,255,0.7); transition: color 0.2s; }
+.footer-col ul li a:hover { color: var(--white); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; gap: 10px; }
+.footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+
+/* ========== FLOATING WHATSAPP ========== */
+.float-wa {
+  position: fixed; bottom: 24px; right: 24px; z-index: 500;
+  background: #25D366; color: var(--white); border-radius: 50%;
+  width: 58px; height: 58px; display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+  transition: transform 0.25s, box-shadow 0.25s;
+  animation: pulse-wa 2s infinite;
+}
+.float-wa:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.7); }
+@keyframes pulse-wa {
+  0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+  50% { box-shadow: 0 4px 30px rgba(37,211,102,0.8), 0 0 0 10px rgba(37,211,102,0.1); }
+}
+.float-wa-label {
+  position: absolute; right: 70px; background: var(--black); color: var(--white);
+  padding: 6px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: 700;
+  white-space: nowrap; opacity: 0; transform: translateX(8px); transition: all 0.25s; pointer-events: none;
+}
+.float-wa:hover .float-wa-label { opacity: 1; transform: translateX(0); }
+
+/* ========== CART SIDEBAR ========== */
+.cart-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1100;
+  opacity: 0; visibility: hidden; transition: all 0.3s;
+}
+.cart-overlay.open { opacity: 1; visibility: visible; }
+.cart-sidebar {
+  position: fixed; right: -420px; top: 0; width: 380px; max-width: 100vw; height: 100vh;
+  background: var(--white); z-index: 1200; transition: right 0.35s cubic-bezier(.4,0,.2,1);
+  display: flex; flex-direction: column; box-shadow: -8px 0 40px rgba(0,0,0,0.15);
+}
+.cart-sidebar.open { right: 0; }
+.cart-header { padding: 20px 22px; border-bottom: 2px solid var(--gray-200); display: flex; justify-content: space-between; align-items: center; }
+.cart-header h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; color: var(--blue-dark); }
+.cart-close { background: var(--gray-100); border-radius: 50%; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; cursor: pointer; }
+.cart-items { flex: 1; overflow-y: auto; padding: 16px 22px; display: flex; flex-direction: column; gap: 14px; }
+.cart-empty { text-align: center; padding: 40px 0; color: var(--gray-400); }
+.cart-empty .icon { font-size: 3rem; margin-bottom: 10px; }
+.cart-item { display: flex; gap: 12px; align-items: center; }
+.cart-item img { width: 60px; height: 60px; border-radius: var(--radius-sm); object-fit: cover; flex-shrink: 0; }
+.cart-item-info { flex: 1; }
+.cart-item-name { font-size: 0.82rem; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+.cart-item-price { font-size: 0.88rem; font-weight: 800; color: var(--blue-dark); }
+.cart-item-rm { background: none; color: var(--gray-400); font-size: 1.1rem; }
+.cart-item-rm:hover { color: var(--discount); }
+.cart-footer { padding: 16px 22px; border-top: 2px solid var(--gray-200); }
+.cart-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.cart-total .lbl { font-size: 0.88rem; font-weight: 600; color: var(--gray-600); }
+.cart-total .val { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; color: var(--blue-dark); }
+.btn-cart-wa {
+  width: 100%; background: #25D366; color: var(--white); padding: 14px;
+  border-radius: var(--radius-sm); font-weight: 700; font-size: 0.95rem;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: background 0.2s;
+}
+.btn-cart-wa:hover { background: #128C7E; }
+
+/* ========== FADE IN ANIMATION ========== */
+.fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ========== TOAST ========== */
+.toast {
+  position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--blue-dark); color: var(--white); padding: 11px 22px; border-radius: 99px;
+  font-size: 0.83rem; font-weight: 700; z-index: 2000; opacity: 0;
+  transition: all 0.3s; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-img { display: none; }
+  .about-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-top { grid-template-columns: 1fr; }
+  .hero-stats { gap: 16px; }
+  .delivery-banner { gap: 14px; }
+  .cart-sidebar { width: 100vw; }
+}
+@media (max-width: 400px) {
+  .products-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== LOADING SCREEN ===== -->
+<div id="loader">
+  <div class="loader-logo"><span>Hundred</span>Deals</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  <p style="font-size:0.78rem;color:rgba(255,255,255,0.6);font-family:var(--font-body);">Loading amazing deals…</p>
+</div>
+
+<!-- ===== ANNOUNCEMENT BANNER ===== -->
+<div class="banner-top">
+  <span class="tag">🔥 HOT</span>
+  <span>New arrivals every Monday &nbsp;·&nbsp; Use code <strong>FIRST50</strong> for extra ₹50 off &nbsp;·&nbsp; 🚚 Free delivery on all orders under ₹100!</span>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <a href="#home" class="nav-logo">
+    <span>Hundred</span>Deals
+    <span class="logo-badge">₹100 Store</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cart-btn" id="openCart">
+    🛒 Cart
+    <span class="cart-count" id="cartCount">0</span>
+  </button>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" class="mm-link">🏠 Home</a>
+  <a href="#products" class="mm-link">🛍️ Products</a>
+  <a href="#about" class="mm-link">ℹ️ About</a>
+  <a href="#testimonials" class="mm-link">⭐ Reviews</a>
+  <a href="#faq" class="mm-link">❓ FAQ</a>
+  <a href="#contact" class="mm-link">📩 Contact</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="home" class="hero">
+  <div class="hero-content fade-in">
+    <div class="hero-badge">India's #1 Under-₹100 Store</div>
+    <h1>Shop Under <em>₹100</em> +<br>Get Cashback Instantly</h1>
+    <p>Discover thousands of quality products, all priced at ₹100 or less. Every order earns cashback. Free delivery on every order. No minimums, no surprises.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">🛍️ Shop Now</a>
+      <a href="https://wa.me/919999999999?text=Hi!%20I%20want%20to%20explore%20HundredDeals" target="_blank" class="btn-secondary">💬 WhatsApp Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">50K+</div><div class="lbl">Happy Customers</div></div>
+      <div class="hero-stat"><div class="num">500+</div><div class="lbl">Products</div></div>
+      <div class="hero-stat"><div class="num">₹5L+</div><div class="lbl">Cashback Given</div></div>
+    </div>
+  </div>
+  <div class="hero-img fade-in">
+    <div class="hero-img-grid">
+      <div class="hero-img-card">
+        <img src="https://picsum.photos/seed/prod1/200/110" alt="Product">
+        <div class="card-tag"><span class="price-tag">₹99</span><span class="cashback-tag">+₹10 CB</span></div>
+      </div>
+      <div class="hero-img-card">
+        <img src="https://picsum.photos/seed/prod2/200/110" alt="Product">
+        <div class="card-tag"><span class="price-tag">₹79</span><span class="cashback-tag">+₹8 CB</span></div>
+      </div>
+      <div class="hero-img-card">
+        <img src="https://picsum.photos/seed/prod3/200/110" alt="Product">
+        <div class="card-tag"><span class="price-tag">₹49</span><span class="cashback-tag">+₹5 CB</span></div>
+      </div>
+      <div class="hero-img-card">
+        <img src="https://picsum.photos/seed/prod4/200/110" alt="Product">
+        <div class="card-tag"><span class="price-tag">₹89</span><span class="cashback-tag">+₹9 CB</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FREE DELIVERY BANNER ===== -->
+<div class="delivery-banner">
+  <div class="item"><span class="icon">🚚</span> <span>Free Delivery on Every Order</span></div>
+  <div class="item"><span class="icon">💰</span> <span>Instant Cashback on All Products</span></div>
+  <div class="item"><span class="icon">🔒</span> <span>100% Secure WhatsApp Ordering</span></div>
+  <div class="item"><span class="icon">↩️</span> <span>Easy 7-Day Returns</span></div>
+</div>
+
+<!-- ===== PRODUCTS ===== -->
+<section id="products">
+  <div class="section-header fade-in">
+    <div class="section-label">🔥 Hot Deals</div>
+    <h2>Products Under ₹100</h2>
+    <p>Every item cashback-enabled. Prices you won't believe. Quality you'll love.</p>
+  </div>
+  <div class="product-filter fade-in">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="Kitchen">Kitchen</button>
+    <button class="filter-btn" data-filter="Stationery">Stationery</button>
+    <button class="filter-btn" data-filter="Beauty">Beauty</button>
+    <button class="filter-btn" data-filter="Gadgets">Gadgets</button>
+    <button class="filter-btn" data-filter="Kids">Kids</button>
+  </div>
+  <div class="products-grid fade-in" id="productsGrid"></div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap fade-in">
+      <img src="https://picsum.photos/seed/about99/600/400" alt="About HundredDeals">
+      <div class="about-badge-float">
+        <div class="icon">🏆</div>
+        <div class="text">
+          <div class="ttl">Trusted by 50,000+ Indians</div>
+          <div class="sub">Since 2022 · Jaipur, Rajasthan</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text fade-in">
+      <div class="section-label">About Us</div>
+      <h2>Quality Shopping Shouldn't Cost a Fortune</h2>
+      <p>HundredDeals was born with one mission: bring the best products to every Indian household at unbelievable prices. Everything under ₹100, with cashback on every purchase.</p>
+      <p>We partner directly with manufacturers across India to cut middlemen costs and pass the savings to you — our customers.</p>
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="feature-icon">💸</div>
+          <div class="feature-text">
+            <div class="ttl">Guaranteed Under ₹100</div>
+            <div class="sub">Every single product, no hidden charges</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="feature-icon">🎁</div>
+          <div class="feature-text">
+            <div class="ttl">Cashback on Every Order</div>
+            <div class="sub">Up to ₹10 cashback credited to your wallet</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="feature-icon">⚡</div>
+          <div class="feature-text">
+            <div class="ttl">Same-Day WhatsApp Confirmation</div>
+            <div class="sub">Order confirmed within minutes via WhatsApp</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials">
+  <div class="section-header fade-in">
+    <div class="section-label">⭐ Reviews</div>
+    <h2>What Our Customers Say</h2>
+    <p>Real people. Real savings. Real smiles.</p>
+  </div>
+  <div class="testimonials-slider fade-in">
+    <div class="testimonials-track" id="testimonialsTrack"></div>
+    <div class="slider-controls">
+      <button class="slider-btn" id="prevSlide">&#8592;</button>
+      <div class="slider-dots" id="sliderDots"></div>
+      <button class="slider-btn" id="nextSlide">&#8594;</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq">
+  <div class="section-header fade-in">
+    <div class="section-label">❓ FAQ</div>
+    <h2>Frequently Asked Questions</h2>
+    <p>Everything you need to know about shopping with HundredDeals.</p>
+  </div>
+  <div class="faq-list fade-in" id="faqList"></div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="section-header fade-in">
+    <div class="section-label">📩 Contact</div>
+    <h2>Get In Touch</h2>
+    <p>Have a question or need help? We're always here for you.</p>
+  </div>
+  <div class="contact-grid fade-in">
+    <div class="contact-info">
+      <h3>Talk to us on WhatsApp!</h3>
+      <p>The fastest way to place an order or get help is via WhatsApp. We respond within minutes, 7 days a week.</p>
+      <div class="contact-details">
+        <div class="contact-detail"><div class="icon-box">💬</div><span>+91 99999 99999 (WhatsApp)</span></div>
+        <div class="contact-detail"><div class="icon-box">✉️</div><span>hello@hundreddeals.in</span></div>
+        <div class="contact-detail"><div class="icon-box">📍</div><span>Jaipur, Rajasthan – 302001</span></div>
+        <div class="contact-detail"><div class="icon-box">⏰</div><span>Mon–Sat, 9AM to 9PM</span></div>
+      </div>
+      <br>
+      <a href="https://wa.me/919999999999?text=Hi%20HundredDeals!%20I%20need%20help." target="_blank" class="btn-primary" style="display:inline-flex;margin-top:8px;">
+        💬 Chat on WhatsApp
+      </a>
+    </div>
+    <div class="contact-form">
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="cName">Your Name</label>
+          <input type="text" id="cName" placeholder="Priya Sharma" required>
+        </div>
+        <div class="form-group">
+          <label for="cPhone">Phone Number</label>
+          <input type="tel" id="cPhone" placeholder="+91 98765 43210" required>
+        </div>
+        <div class="form-group">
+          <label for="cMsg">Message</label>
+          <textarea id="cMsg" placeholder="I want to order..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send Message 🚀</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo"><span>Hundred</span>Deals</div>
+      <p>India's favourite under-₹100 store. Quality products, instant cashback, free delivery. Shop smart, save more.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#products">All Products</a></li>
+        <li><a href="#">Kitchen</a></li>
+        <li><a href="#">Beauty</a></li>
+        <li><a href="#">Gadgets</a></li>
+        <li><a href="#">Kids</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#">Return Policy</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 HundredDeals. All rights reserved. Made with ❤️ in India.</p>
+    <p>🔒 Secure · 🚚 Free Delivery · 💰 Cashback Always</p>
+  </div>
+</footer>
+
+<!-- ===== FLOATING WHATSAPP ===== -->
+<a href="https://wa.me/919999999999?text=Hi!%20I%20want%20to%20shop%20at%20HundredDeals!" target="_blank" class="float-wa">
+  <span class="float-wa-label">Order on WhatsApp</span>
+  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>
+
+<!-- ===== CART OVERLAY ===== -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button class="cart-close" id="closeCart">✕</button>
+  </div>
+  <div class="cart-items" id="cartItemsList"></div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span class="lbl">Total Amount</span>
+      <span class="val" id="cartTotal">₹0</span>
+    </div>
+    <button class="btn-cart-wa" id="checkoutWA">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Order All on WhatsApp
+    </button>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+/* ---- DATA ---- */
+const PRODUCTS = [
+  { id:1, name:"Stainless Steel Peeler Set", category:"Kitchen", price:99, mrp:199, discount:50, cashback:10, img:"https://picsum.photos/seed/kitch1/400/300", emoji:"🥕" },
+  { id:2, name:"Neon Gel Pen (12 Pack)", category:"Stationery", price:79, mrp:150, discount:47, cashback:8, img:"https://picsum.photos/seed/stat2/400/300", emoji:"✏️" },
+  { id:3, name:"Rose Face Mist Spray", category:"Beauty", price:89, mrp:200, discount:55, cashback:9, img:"https://picsum.photos/seed/beau3/400/300", emoji:"🌹" },
+  { id:4, name:"Mini LED Torch Light", category:"Gadgets", price:99, mrp:250, discount:60, cashback:10, img:"https://picsum.photos/seed/gadg4/400/300", emoji:"🔦" },
+  { id:5, name:"Dinosaur Puzzle Set (48pcs)", category:"Kids", price:69, mrp:150, discount:54, cashback:7, img:"https://picsum.photos/seed/kids5/400/300", emoji:"🦕" },
+  { id:6, name:"Bamboo Toothbrush Pack (2)", category:"Beauty", price:49, mrp:100, discount:51, cashback:5, img:"https://picsum.photos/seed/beau6/400/300", emoji:"🪥" },
+  { id:7, name:"Silicone Cooking Spatula", category:"Kitchen", price:89, mrp:180, discount:50, cashback:9, img:"https://picsum.photos/seed/kitch7/400/300", emoji:"🍳" },
+  { id:8, name:"Sticky Note Combo Pack", category:"Stationery", price:59, mrp:120, discount:51, cashback:6, img:"https://picsum.photos/seed/stat8/400/300", emoji:"📝" },
+  { id:9, name:"USB Data Cable Organiser", category:"Gadgets", price:99, mrp:220, discount:55, cashback:10, img:"https://picsum.photos/seed/gadg9/400/300", emoji:"🔌" },
+  { id:10, name:"Bubble Wand Set for Kids", category:"Kids", price:39, mrp:80, discount:51, cashback:4, img:"https://picsum.photos/seed/kids10/400/300", emoji:"🫧" },
+  { id:11, name:"Aloe Vera Lip Balm", category:"Beauty", price:79, mrp:160, discount:51, cashback:8, img:"https://picsum.photos/seed/beau11/400/300", emoji:"💋" },
+  { id:12, name:"Compact Measuring Spoon Set", category:"Kitchen", price:69, mrp:140, discount:51, cashback:7, img:"https://picsum.photos/seed/kitch12/400/300", emoji:"🥄" },
+];
+
+const TESTIMONIALS = [
+  { name:"Priya Sharma", loc:"Delhi", stars:5, img:"https://i.pravatar.cc/80?img=47", text:"I ordered the gel pen pack and was blown away! Next-day delivery and the cashback came through instantly. This is my go-to store now for gifts under budget!" },
+  { name:"Ravi Kumar", loc:"Mumbai", stars:5, img:"https://i.pravatar.cc/80?img=13", text:"Skeptical at first but the LED torch is actually great quality. WhatsApp ordering was super easy, got reply in minutes. 5 stars easily!" },
+  { name:"Ananya Joshi", loc:"Bangalore", stars:5, img:"https://i.pravatar.cc/80?img=32", text:"The rose face mist is amazing for under ₹100. Got ₹9 cashback too! Definitely recommending HundredDeals to all my friends." },
+  { name:"Suresh Patel", loc:"Ahmedabad", stars:5, img:"https://i.pravatar.cc/80?img=57", text:"Bought the kitchen spatula and peeler set. Both are high quality. Free delivery and cashback – can't ask for more at this price!" },
+  { name:"Meera Nair", loc:"Chennai", stars:5, img:"https://i.pravatar.cc/80?img=9", text:"The kids' puzzle set kept my son busy for hours! Great value, super fast delivery. HundredDeals is a hidden gem." },
+];
+
+const FAQS = [
+  { q:"How do I place an order?", a:"Simply click the 'Order on WhatsApp' button on any product, and a pre-filled message will be sent to our team. We confirm your order within minutes and arrange delivery." },
+  { q:"Is delivery really free?", a:"Yes! All orders at HundredDeals come with free delivery, no matter how small. This is our promise to every customer." },
+  { q:"How does cashback work?", a:"After your order is delivered, we credit the cashback amount to your WhatsApp account as digital cash. You can use it on your next purchase." },
+  { q:"What is the return policy?", a:"We offer a 7-day easy return policy. If you're unhappy with any product, just WhatsApp us and we'll arrange a pick-up and full refund." },
+  { q:"Are all products genuinely under ₹100?", a:"Absolutely! Every product on HundredDeals is priced at ₹100 or less. No hidden charges, no surprises. The price you see is the price you pay." },
+  { q:"How long does delivery take?", a:"Most orders are delivered within 3–5 working days. We ship across India via trusted courier partners." },
+];
+
+/* ---- CART STATE ---- */
+let cart = [];
+let currentSlide = 0;
+
+/* ---- LOADER ---- */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hide');
+  }, 1800);
+});
+
+/* ---- RENDER PRODUCTS ---- */
+function renderProducts(filter = 'all') {
+  const grid = document.getElementById('productsGrid');
+  const items = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
+  grid.innerHTML = items.map(p => `
+    <div class="product-card" data-id="${p.id}" data-cat="${p.category}">
+      <div class="product-img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        <span class="discount-badge">-${p.discount}%</span>
+        <button class="wishlist-btn" title="Wishlist">🤍</button>
+      </div>
+      <div class="product-body">
+        <div class="product-category">${p.category}</div>
+        <div class="product-name">${p.emoji} ${p.name}</div>
+        <div class="product-pricing">
+          <span class="product-price">₹${p.price}</span>
+          <span class="product-mrp">₹${p.mrp}</span>
+        </div>
+        <div class="cashback-pill">💰 ₹${p.cashback} Cashback</div>
+        <div class="product-actions">
+          <a href="https://wa.me/919999999999?text=Hi!%20I%20want%20to%20order%20*${encodeURIComponent(p.name)}*%20at%20%E2%82%B9${p.price}.%20Please%20confirm%20my%20order!%20%F0%9F%9B%8D%EF%B8%8F" target="_blank" class="btn-wa">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Order on WhatsApp
+          </a>
+          <button class="btn-cart" onclick="addToCart(${p.id})" title="Add to Cart">🛒</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Wishlist toggle
+  document.querySelectorAll('.wishlist-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      btn.textContent = btn.textContent === '🤍' ? '❤️' : '🤍';
+    });
+  });
+}
+
+/* ---- FILTER ---- */
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts(btn.dataset.filter);
+  });
+});
+
+/* ---- CART ---- */
+function addToCart(id) {
+  const product = PRODUCTS.find(p => p.id === id);
+  const existing = cart.find(i => i.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ ...product, qty: 1 });
+  }
+  updateCartUI();
+  showToast(`✅ ${product.name} added to cart!`);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const count = cart.reduce((a, i) => a + i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  const total = cart.reduce((a, i) => a + i.price * i.qty, 0);
+  document.getElementById('cartTotal').textContent = `₹${total}`;
+  const list = document.getElementById('cartItemsList');
+  if (cart.length === 0) {
+    list.innerHTML = `<div class="cart-empty"><div class="icon">🛒</div><p>Your cart is empty</p><p style="font-size:0.75rem;margin-top:6px;color:#94a3b8">Add some amazing products!</p></div>`;
+  } else {
+    list.innerHTML = cart.map(i => `
+      <div class="cart-item">
+        <img src="${i.img}" alt="${i.name}">
+        <div class="cart-item-info">
+          <div class="cart-item-name">${i.name}</div>
+          <div class="cart-item-price">₹${i.price} × ${i.qty} = ₹${i.price * i.qty}</div>
+        </div>
+        <button class="cart-item-rm" onclick="removeFromCart(${i.id})">🗑️</button>
+      </div>
+    `).join('');
+  }
+}
+
+document.getElementById('openCart').addEventListener('click', () => {
+  document.getElementById('cartSidebar').classList.add('open');
+  document.getElementById('cartOverlay').classList.add('open');
+});
+document.getElementById('closeCart').addEventListener('click', closeCart);
+document.getElementById('cartOverlay').addEventListener('click', closeCart);
+function closeCart() {
+  document.getElementById('cartSidebar').classList.remove('open');
+  document.getElementById('cartOverlay').classList.remove('open');
+}
+
+document.getElementById('checkoutWA').addEventListener('click', () => {
+  if (cart.length === 0) { showToast('🛒 Cart is empty!'); return; }
+  const items = cart.map(i => `• ${i.name} × ${i.qty} – ₹${i.price * i.qty}`).join('\n');
+  const total = cart.reduce((a, i) => a + i.price * i.qty, 0);
+  const msg = encodeURIComponent(`Hi HundredDeals! 🛍️\n\nI'd like to order:\n\n${items}\n\n*Total: ₹${total}*\n\nPlease confirm my order!`);
+  window.open(`https://wa.me/919999999999?text=${msg}`, '_blank');
+});
+
+/* ---- TESTIMONIALS ---- */
+function renderTestimonials() {
+  const track = document.getElementById('testimonialsTrack');
+  const dots = document.getElementById('sliderDots');
+  track.innerHTML = TESTIMONIALS.map(t => `
+    <div class="testimonial-card">
+      <div class="testimonial-inner">
+        <img class="t-avatar" src="${t.img}" alt="${t.name}">
+        <div class="t-stars">${'⭐'.repeat(t.stars)}</div>
+        <p class="t-text">"${t.text}"</p>
+        <div class="t-name">${t.name}</div>
+        <div class="t-loc">📍 ${t.loc}</div>
+      </div>
+    </div>
+  `).join('');
+  dots.innerHTML = TESTIMONIALS.map((_, i) => `<span class="slider-dot${i === 0 ? ' active' : ''}" data-i="${i}"></span>`).join('');
+  dots.querySelectorAll('.slider-dot').forEach(d => {
+    d.addEventListener('click', () => goSlide(+d.dataset.i));
+  });
+}
+
+function goSlide(n) {
+  currentSlide = (n + TESTIMONIALS.length) % TESTIMONIALS.length;
+  document.getElementById('testimonialsTrack').style.transform = `translateX(-${currentSlide * 100}%)`;
+  document.querySelectorAll('.slider-dot').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+}
+document.getElementById('nextSlide').addEventListener('click', () => goSlide(currentSlide + 1));
+document.getElementById('prevSlide').addEventListener('click', () => goSlide(currentSlide - 1));
+setInterval(() => goSlide(currentSlide + 1), 4500);
+
+/* ---- FAQ ---- */
+function renderFAQ() {
+  document.getElementById('faqList').innerHTML = FAQS.map((f, i) => `
+    <div class="faq-item">
+      <div class="faq-q" data-i="${i}">
+        <span>${f.q}</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">${f.a}</div>
+    </div>
+  `).join('');
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+}
+
+/* ---- CONTACT FORM ---- */
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('cName').value;
+  const phone = document.getElementById('cPhone').value;
+  const msg = document.getElementById('cMsg').value;
+  const waMsg = encodeURIComponent(`Hi! I'm ${name} (${phone}).\n\n${msg}`);
+  window.open(`https://wa.me/919999999999?text=${waMsg}`, '_blank');
+  showToast('✅ Message sent via WhatsApp!');
+  e.target.reset();
+});
+
+/* ---- FADE-IN OBSERVER ---- */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+/* ---- HAMBURGER ---- */
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+document.querySelectorAll('.mm-link').forEach(l => {
+  l.addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+});
+
+/* ---- TOAST ---- */
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2400);
+}
+
+/* ---- WISHLIST HEART ---- */
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('wishlist-btn')) {
+    e.target.textContent = e.target.textContent === '🤍' ? '❤️' : '🤍';
+  }
+});
+
+/* ---- INIT ---- */
+renderProducts();
+renderTestimonials();
+renderFAQ();
+updateCartUI();
+</script>
+</body>
+</html>
